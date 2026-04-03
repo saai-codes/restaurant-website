@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reviews - Hotel Vedant Pure Veg</title>
+    <meta name="description" content="Customer reviews and ratings for Hotel Vedant Pure Veg from Zomato, Swiggy, Magicpin, and Google.">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Lora:wght@400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #8B0000;
+            --primary-dark: #6B0000;
+            --secondary: #D4AF37;
+            --background: #FDF7F1;
+            --text-dark: #2C2C2C;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lora', serif;
+            color: var(--text-dark);
+            background-color: var(--background);
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+        nav {
+            background: white;
+            box-shadow: 0 2px 10px rgba(139, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a {
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .section {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 50px;
+            font-weight: 700;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 20px auto;
+        }
+
+        /* Rating Platforms */
+        .platforms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .platform-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(139, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .platform-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(139, 0, 0, 0.2);
+        }
+
+        .platform-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .platform-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .platform-rating {
+            display: flex;
+            justify-content: center;
+            gap: 3px;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .star {
+            color: var(--secondary);
+        }
+
+        .star.empty {
+            color: #ddd;
+        }
+
+        .platform-score {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 15px 0;
+        }
+
+        .platform-reviews {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .platform-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .platform-link:hover {
+            color: var(--primary);
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            margin-top: 60px;
+        }
+
+        .testimonials-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(139, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-left: 5px solid var(--secondary);
+            position: relative;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(139, 0, 0, 0.2);
+        }
+
+        .testimonial-quote {
+            font-size: 2rem;
+            color: var(--secondary);
+            opacity: 0.3;
+            margin-bottom: 10px;
+        }
+
+        .testimonial-text {
+            color: #333;
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .testimonial-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .testimonial-author-info h4 {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .testimonial-author-info p {
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        .star-rating {
+            display: flex;
+            gap: 2px;
+            margin-top: 8px;
+        }
+
+        .star-rating .star {
+            font-size: 0.85rem;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 50px 30px;
+            border-radius: 12px;
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .stat-item p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        footer a {
+            color: var(--secondary);
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .platforms-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="py-4 px-6">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="text-2xl font-bold" style="color: var(--primary);">
+                <i class="fas fa-leaf mr-2"></i>Vedant Pure Veg
+            </div>
+            <ul class="flex gap-8">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="reservation.html">Reserve</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="reviews.html" class="font-semibold">Reviews</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Reviews Section -->
+    <div class="section">
+        <h1 class="section-title">Customer Reviews & Ratings</h1>
+
+        <!-- Overall Stats -->
+        <div class="stats-section">
+            <h2>5000+ Reviews Across All Platforms</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>4.1+</h3>
+                    <p>Average Rating</p>
+                </div>
+                <div class="stat-item">
+                    <h3>5000+</h3>
+                    <p>Total Reviews</p>
+                </div>
+                <div class="stat-item">
+                    <h3>10+</h3>
+                    <p>Years Experience</p>
+                </div>
+                <div class="stat-item">
+                    <h3>100%</h3>
+                    <p>Pure Vegetarian</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rating Platforms -->
+        <h2 style="font-size: 2rem; color: var(--primary); margin-bottom: 30px; text-align: center;">Ratings on Popular Platforms</h2>
+        <div class="platforms-grid">
+            <!-- Zomato -->
+            <div class="platform-card">
+                <div class="platform-icon">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <div class="platform-name">Zomato</div>
+                <div class="platform-rating">
+                    <span class="star"><i class="fas fa-star"></i></span>
+                    <span class="star"><i class="fas fa-star"></i></span>
+                    <span class="star"><i class="fas fa-star"></i></span>
+                    <span class="star"><i class="fas fa-star"></i></span>
+                    <span class="star"><i class="fas fa-star-half-alt"></i></span>
+                </div>
+                <div class="platform-score">4.2</div>
+                <div class="platform-reviews">Based on 1,200+ reviews</div>
+                <a href="https://www.zomato.com" target="_blank" class="platform-link">
+                    View on Zomato <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+
+            <!-- Swiggy -->
+            <div class="platform-card">
+                <div class="platform-icon">
+                    <i class="fas fa-truck"></i>
+                </div>
+                <div class="platform-name">Swiggy</div>
+                <div class="platform-rating">
+                    <span class="star"><i class="fas fa-star"></i></span>
+                    <span class="star"><i class="fas fa-star"></i></span>
+                    <span class="star"><i class="fas fa-star"></i></span>
+                    <span class="star"><i class="fas fa-star"></i></span>
+                    <span class="star"><i class="fas fa-star-half-alt"></i></span>
+                </div>
+                <div class="platform-score">4.1</div>
+                <div class="platform-reviews">Based on 800+ reviews</div>
+                <a href="https://www.swiggy.com" target="_blank" class="platform-link">
+                    View on Swiggy <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+
+            <!-- Magicpin -->
+            <div class="platform-card">
+                <div class="platform-icon">
+                    <i class="fas fa-map-location-dot"></i>
+                </div>
+                <div class="platform-name">Magicpin</div>
+                <div class="platform-rating">
+                    <span class="star"><i class="fas fa-star"></i></span>
+                    <span class="star"><i class="fas fa-star"></i></span>
+                    <span class="star"><i class="fas fa-star"></i></span>
+                    <span class="star"><i class="fas fa-star"></i></span>
+                    <span class="star"><i class="fas fa-star"></i></span>
+                </div>
+                <div class="platform-score">4.3</div>
+                <div class="platform-reviews">Based on 950+ reviews</div>
+                <a href="https://www.magicpin.in" target="_blank" class="platform-link">
+                    View on Magicpin <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+
+            <!-- Google -->
+            <div class="platform-card">
+                <div class="platform-icon">
+                    <i class="fas fa-g"></i>
+                </div>
+                <div class="platform-name">Google Maps</div>
+                <div class="platform-rating">
+                    <span class="star"><i class="fas fa-star"></i></span>
+                    <span class="star"><i class="fas fa-star"></i></span>
+                    <span class="star"><i class="fas fa-star"></i></span>
+                    <span class="star"><i class="fas fa-star"></i></span>
+                    <span class="star"><i class="fas fa-star"></i></span>
+                </div>
+                <div class="platform-score">4.0</div>
+                <div class="platform-reviews">Based on 1,050+ reviews</div>
+                <a href="https://www.google.com/maps" target="_blank" class="platform-link">
+                    View on Google <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Testimonials Section -->
+    <div class="section testimonials-section">
+        <h2 class="testimonials-title">What Customers Love About Us</h2>
+        <div class="testimonials-grid">
+            <!-- Testimonial 1 -->
+            <div class="testimonial-card">
+                <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
+                <p class="testimonial-text">"Exceptional quality food with great service. The staff is very attentive and courteous. Always maintain consistency in taste. Best vegetarian restaurant in Pune!"</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">R</div>
+                    <div class="testimonial-author-info">
+                        <h4>Rajesh Kumar</h4>
+                        <p>Regular Customer</p>
+                        <div class="star-rating">
+                            <span class="star"><i class="fas fa-star"></i></span>
+                            <span class="star"><i class="fas fa-star"></i></span>
+                            <span class="star"><i class="fas fa-star"></i></span>
+                            <span class="star"><i class="fas fa-star"></i></span>
+                            <span class="star"><i class="fas fa-star"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonial 2 -->
+            <div class="testimonial-card">
+                <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
+                <p class="testimonial-text">"Perfect place for birthday celebrations! The ambiance is wonderful, food is delicious, and staff made sure everything was perfect. Highly recommended for events!"</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">S</div>
+                    <div class="testimonial-author-info">
+                        <h4>Seema Patel</h4>
+                        <p>Birthday Host</p>
+                        <div class="star-rating">
+                            <span class="star"><i class="fas fa-star"></i></span>
+                            <span class="star"><i class="fas fa-star"></i></span>
+                            <span class="star"><i class="fas fa-star"></i></span>
+                            <span class="star"><i class="fas fa-star"></i></span>
+                            <span class="star"><i class="fas fa-star"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonial 3 -->
+            <div class="testimonial-card">
+                <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
+                <p class="testimonial-text">"I have been a loyal customer for many years. The consistency in quality and taste never disappoints. Fresh ingredients, authentic recipes, and excellent service. A must-visit!"</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">A</div>
+                    <div class="testimonial-author-info">
+                        <h4>Amit Singh</h4>
+                        <p>Loyal Patron</p>
+                        <div class="star-rating">
+                            <span class="star"><i class="fas fa-star"></i></span>
+                            <span class="star"><i class="fas fa-star"></i></span>
+                            <span class="star"><i class="fas fa-star"></i></span>
+                            <span class="star"><i class="fas fa-star"></i></span>
+                            <span class="star"><i class="fas fa-star"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonial 4 -->
+            <div class="testimonial-card">
+                <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
+                <p class="testimonial-text">"Outstanding food quality and great value for money. The all-you-can-eat option is incredible. Portions are generous and everything is prepared with love. Highly satisfied!"</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">P</div>
+                    <div class="testimonial-author-info">
+                        <h4>Priya Sharma</h4>
+                        <p>Food Enthusiast</p>
+                        <div class="star-rating">
+                            <span class="star"><i class="fas fa-star"></i></span>
+                            <span class="star"><i class="fas fa-star"></i></span>
+                            <span class="star"><i class="fas fa-star"></i></span>
+                            <span class="star"><i class="fas fa-star"></i></span>
+                            <span class="star"><i class="fas fa-star"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonial 5 -->
+            <div class="testimonial-card">
+                <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
+                <p class="testimonial-text">"Beautiful ambiance with both indoor and outdoor seating options. Food is fresh and delicious. Staff is very cooperative and attentive to customer needs. Definitely worth a visit!"</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">V</div>
+                    <div class="testimonial-author-info">
+                        <h4>Vivek Desai</h4>
+                        <p>Family Visitor</p>
+                        <div class="star-rating">
+                            <span class="star"><i class="fas fa-star"></i></span>
+                            <span class="star"><i class="fas fa-star"></i></span>
+                            <span class="star"><i class="fas fa-star"></i></span>
+                            <span class="star"><i class="fas fa-star"></i></span>
+                            <span class="star"><i class="fas fa-star-half-alt"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonial 6 -->
+            <div class="testimonial-card">
+                <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
+                <p class="testimonial-text">"Consistently good quality food and service. The paneer dishes are absolutely delicious! Online ordering is smooth and delivery is quick. Will definitely order again!"</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">M</div>
+                    <div class="testimonial-author-info">
+                        <h4>Maya Gupta</h4>
+                        <p>Online Customer</p>
+                        <div class="star-rating">
+                            <span class="star"><i class="fas fa-star"></i></span>
+                            <span class="star"><i class="fas fa-star"></i></span>
+                            <span class="star"><i class="fas fa-star"></i></span>
+                            <span class="star"><i class="fas fa-star"></i></span>
+                            <span class="star"><i class="fas fa-star"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="section">
+        <div style="background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; padding: 50px; border-radius: 12px; text-align: center;">
+            <h2 style="font-size: 2rem; margin-bottom: 20px;">Experience Our Quality Yourself</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 30px;">Join thousands of satisfied customers. Book a table or order online now!</p>
+            <div>
+                <button onclick="location.href='menu.html'" style="background: white; color: var(--primary); padding: 15px 30px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; margin: 10px; transition: all 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                    <i class="fas fa-shopping-cart mr-2"></i>Order Online
+                </button>
+                <button onclick="location.href='reservation.html'" style="background: white; color: var(--primary); padding: 15px 30px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; margin: 10px; transition: all 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                    <i class="fas fa-calendar-check mr-2"></i>Reserve Table
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="max-w-6xl mx-auto">
+            <h3 class="text-2xl font-bold mb-4">Hotel Vedant Pure Veg</h3>
+            <p style="margin-bottom: 20px;">Premium Pure Vegetarian Restaurant</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <h4 class="font-bold mb-4" style="color: var(--secondary);">Contact</h4>
+                    <p>Phone: <a href="tel:+919359726259">+91 93597 26259</a></p>
+                    <p>Address: Tathe, Amit Astonia Royale, Ambegaon Budruk, Pune</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4" style="color: var(--secondary);">Hours</h4>
+                    <p>Daily: 10:00 AM - 11:30 PM</p>
+                    <p>Pure Vegetarian • All You Can Eat</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4" style="color: var(--secondary);">Quick Links</h4>
+                    <p><a href="index.html">Home</a> • <a href="menu.html">Menu</a></p>
+                    <p><a href="gallery.html">Gallery</a> • <a href="contact.html">Contact</a></p>
+                </div>
+            </div>
+            <div style="border-top: 1px solid #444; padding-top: 20px;">
+                <p>&copy; 2024 Hotel Vedant Pure Veg. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

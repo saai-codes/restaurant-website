@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Vedant Pure Veg - Premium Vegetarian Restaurant in Pune</title>
+    <meta name="description" content="Hotel Vedant Pure Veg - Authentic pure vegetarian restaurant in Pune. Serving premium vegetarian cuisine with 4.1+ rating. Dine-in, outdoor seating, and birthday celebrations available.">
+    <meta name="keywords" content="vegetarian restaurant, pure veg, Pune, Indian cuisine, fine dining, veg thali">
+    <meta property="og:title" content="Hotel Vedant Pure Veg - Premium Vegetarian Restaurant">
+    <meta property="og:description" content="Authentic pure vegetarian restaurant with exceptional service and quality food.">
+    <meta property="og:type" content="restaurant">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Lora:wght@400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #8B0000;
+            --primary-dark: #6B0000;
+            --secondary: #D4AF37;
+            --background: #FDF7F1;
+            --text-dark: #2C2C2C;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Lora', serif;
+            color: var(--text-dark);
+            background-color: var(--background);
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        .btn-primary { font-family: 'Poppins', sans-serif; }
+
+        /* Navigation */
+        nav {
+            background: white;
+            box-shadow: 0 2px 10px rgba(139, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a {
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="white" opacity="0.1"/><circle cx="80" cy="80" r="2" fill="white" opacity="0.1"/></svg>');
+            opacity: 0.5;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+            position: relative;
+            z-index: 2;
+            animation: slideInDown 0.8s ease;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 2;
+            animation: fadeIn 1s ease 0.3s backwards;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: var(--primary);
+            padding: 15px 35px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            display: inline-block;
+            margin: 10px;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary:hover {
+            background-color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Floating Buttons */
+        .floating-btn {
+            position: fixed;
+            bottom: 20px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 28px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 99;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .floating-whatsapp {
+            background-color: #25D366;
+            right: 20px;
+        }
+
+        .floating-whatsapp:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        .floating-call {
+            background-color: var(--primary);
+            right: 90px;
+        }
+
+        .floating-call:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(139, 0, 0, 0.4);
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 50px;
+            position: relative;
+            font-weight: 700;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 20px auto;
+            border-radius: 2px;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(139, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(139, 0, 0, 0.2);
+        }
+
+        /* Menu Preview */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .menu-item-preview {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(139, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .menu-item-preview:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(139, 0, 0, 0.2);
+        }
+
+        .menu-item-preview img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .menu-item-preview-content {
+            padding: 20px;
+        }
+
+        .menu-item-preview h3 {
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .menu-item-preview p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .menu-item-preview-price {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-top: 12px;
+        }
+
+        /* Testimonials */
+        .testimonial {
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.05) 0%, rgba(212, 175, 55, 0.05) 100%);
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 5px solid var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        .testimonial-author {
+            color: var(--primary);
+            font-weight: 600;
+            margin-top: 15px;
+        }
+
+        .testimonial-text {
+            color: var(--text-dark);
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .stars {
+            color: var(--secondary);
+            font-size: 1rem;
+        }
+
+        /* Rating Badge */
+        .rating-badge {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .rating-badge-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        footer a {
+            color: var(--secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Animations */
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-primary {
+                padding: 12px 25px;
+                font-size: 0.9rem;
+                margin: 8px;
+            }
+
+            .floating-call {
+                right: 20px;
+                bottom: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="py-4 px-6">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <img src="logo.png" alt="Vedant Pure Veg Logo" style="height: 50px; width: auto;">
+                <div class="text-2xl font-bold" style="color: var(--primary);">Vedant Pure Veg</div>
+            </div>
+            <ul class="flex gap-8">
+                <li><a href="index.html" class="font-semibold">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="reservation.html">Reserve</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="reviews.html">Reviews</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Vedant Pure Veg</h1>
+        <p>Authentic Pure Veg Taste in Pune</p>
+        <div style="position: relative; z-index: 2;">
+            <button class="btn-primary" onclick="location.href='menu.html'">
+                <i class="fas fa-utensils mr-2"></i>View Menu
+            </button>
+            <button class="btn-primary" onclick="location.href='menu.html'">
+                <i class="fas fa-shopping-cart mr-2"></i>Order Food
+            </button>
+            <button class="btn-primary" onclick="location.href='reservation.html'">
+                <i class="fas fa-calendar-check mr-2"></i>Reserve Table
+            </button>
+            <button class="btn-primary" onclick="location.href='contact.html'">
+                <i class="fas fa-phone mr-2"></i>Contact
+            </button>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section bg-white">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="section-title">Welcome to Vedant Pure Veg</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="text-center p-6" data-aos="fade-up">
+                    <i class="fas fa-leaf text-4xl mb-4" style="color: var(--primary);"></i>
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--primary);">100% Pure Veg</h3>
+                    <p>Committed to serving only pure vegetarian cuisine with authentic flavors</p>
+                </div>
+                <div class="text-center p-6" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-star text-4xl mb-4" style="color: var(--secondary);"></i>
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--primary);">Quality & Taste</h3>
+                    <p>Premium ingredients and expert preparation for exceptional dining experience</p>
+                </div>
+                <div class="text-center p-6" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-users text-4xl mb-4" style="color: var(--primary);"></i>
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--primary);">Trusted Service</h3>
+                    <p>Exceptional customer service and comfortable ambiance for all occasions</p>
+                </div>
+            </div>
+            <div class="rating-badge" data-aos="zoom-in">
+                <div class="rating-badge-number">4.1+</div>
+                <div class="flex justify-center mb-2">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <p>5000+ Reviews Across All Platforms</p>
+                <p style="font-size: 0.9rem; margin-top: 10px;">Zomato • Swiggy • Magicpin • Google</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Preview -->
+    <section class="section">
+        <h2 class="section-title">Popular Dishes</h2>
+        <div class="menu-grid">
+            <div class="menu-item-preview" data-aos="fade-up">
+                <img src="images/Paneer_Tikka.jpg" alt="Paneer Tikka" style="width: 100%; height: 200px; object-fit: cover;">
+                <div class="menu-item-preview-content">
+                    <h3>Paneer Tikka</h3>
+                    <p>Grilled cottage cheese with aromatic spices</p>
+                    <div class="menu-item-preview-price">₹320</div>
+                </div>
+            </div>
+
+            <div class="menu-item-preview" data-aos="fade-up" data-aos-delay="100">
+                <img src="images/veg_thali.jpg" alt="Veg Thali" style="width: 100%; height: 200px; object-fit: cover;">
+                <div class="menu-item-preview-content">
+                    <h3>Veg Thali</h3>
+                    <p>Complete meal with bread, rice, and curries</p>
+                    <div class="menu-item-preview-price">₹280</div>
+                </div>
+            </div>
+
+            <div class="menu-item-preview" data-aos="fade-up" data-aos-delay="200">
+                <img src="images/paneer-butter-masala-2.jpg" alt="Butter Paneer" style="width: 100%; height: 200px; object-fit: cover;">
+                <div class="menu-item-preview-content">
+                    <h3>Butter Paneer</h3>
+                    <p>Creamy cottage cheese in tomato butter sauce</p>
+                    <div class="menu-item-preview-price">₹380</div>
+                </div>
+            </div>
+
+            <div class="menu-item-preview" data-aos="fade-up">
+                <img src="images/Naan_Kulcha.jpg" alt="Naan & Kulcha" style="width: 100%; height: 200px; object-fit: cover;">
+                <div class="menu-item-preview-content">
+                    <h3>Naan & Kulcha</h3>
+                    <p>Freshly baked breads from tandoor</p>
+                    <div class="menu-item-preview-price">₹60</div>
+                </div>
+            </div>
+
+            <div class="menu-item-preview" data-aos="fade-up" data-aos-delay="100">
+                <img src="images/gulab_jamun.jfif" alt="Gulab Jamun" style="width: 100%; height: 200px; object-fit: cover;">
+                <div class="menu-item-preview-content">
+                    <h3>Gulab Jamun</h3>
+                    <p>Sweet milk solids in sugar syrup</p>
+                    <div class="menu-item-preview-price">₹120</div>
+                </div>
+            </div>
+
+            <div class="menu-item-preview" data-aos="fade-up" data-aos-delay="200">
+                <img src="images/Veg_Biryani.jpeg" alt="Veg Biryani" style="width: 100%; height: 200px; object-fit: cover;">
+                <div class="menu-item-preview-content">
+                    <h3>Veg Biryani</h3>
+                    <p>Fragrant basmati rice with vegetables</p>
+                    <div class="menu-item-preview-price">₹300</div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-12">
+            <button class="btn-primary" onclick="location.href='menu.html'" style="font-size: 1.1rem; padding: 18px 40px;">
+                <i class="fas fa-list mr-2"></i>View Full Menu
+            </button>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section bg-white">
+        <h2 class="section-title">Our Services</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="card" data-aos="fade-right">
+                <h3 class="text-2xl font-bold mb-4" style="color: var(--primary);">
+                    <i class="fas fa-utensils mr-2"></i>Dine-In & Outdoor Seating
+                </h3>
+                <p>Experience fine dining in our comfortable air-conditioned restaurant or enjoy meals in our spacious outdoor seating area.</p>
+            </div>
+            <div class="card" data-aos="fade-left">
+                <h3 class="text-2xl font-bold mb-4" style="color: var(--primary);">
+                    <i class="fas fa-birthday-cake mr-2"></i>Birthday Celebrations
+                </h3>
+                <p>Perfect venue for birthday parties with dedicated setup, special menu options, and excellent service team.</p>
+            </div>
+            <div class="card" data-aos="fade-right">
+                <h3 class="text-2xl font-bold mb-4" style="color: var(--primary);">
+                    <i class="fas fa-shopping-bag mr-2"></i>Online Ordering
+                </h3>
+                <p>Order your favorite dishes online and enjoy quick delivery right to your doorstep.</p>
+            </div>
+            <div class="card" data-aos="fade-left">
+                <h3 class="text-2xl font-bold mb-4" style="color: var(--primary);">
+                    <i class="fas fa-all-inclusive mr-2"></i>All You Can Eat
+                </h3>
+                <p>Experience unlimited vegetarian buffet with variety of dishes to satisfy every taste.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section">
+        <h2 class="section-title">What Our Customers Say</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <div class="testimonial" data-aos="fade-up">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">"Good food quality and service and staff management. Highly recommended for pure vegetarian cuisine."</p>
+                <div class="testimonial-author">— Regular Customer</div>
+            </div>
+
+            <div class="testimonial" data-aos="fade-up" data-aos-delay="100">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">"Nice place to celebrate birthday party. Excellent ambiance and wonderful food. Staff was very attentive."</p>
+                <div class="testimonial-author">— Birthday Host</div>
+            </div>
+
+            <div class="testimonial" data-aos="fade-up" data-aos-delay="200">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <p class="testimonial-text">"I am a regular customer of this hotel. The consistency in quality and taste is amazing. Keep up the good work!"</p>
+                <div class="testimonial-author">— Loyal Patron</div>
+            </div>
+
+            <div class="testimonial" data-aos="fade-up" data-aos-delay="300">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">"Fresh ingredients, authentic recipes, and exceptional service. Best vegetarian restaurant in the area!"</p>
+                <div class="testimonial-author">— Food Enthusiast</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Preview -->
+    <section class="section bg-white">
+        <h2 class="section-title">Gallery Highlights</h2>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div class="overflow-hidden rounded-lg shadow-lg cursor-pointer transform hover:scale-105 transition-transform" data-aos="zoom-in">
+                <img src="images/restaurant_food.jpg" alt="Restaurant Food" style="width: 100%; height: 200px; object-fit: cover;">
+            </div>
+            <div class="overflow-hidden rounded-lg shadow-lg cursor-pointer transform hover:scale-105 transition-transform" data-aos="zoom-in" data-aos-delay="100">
+                <img src="images/dinning_exp.webp" alt="Dining Experience" style="width: 100%; height: 200px; object-fit: cover;">
+            </div>
+            <div class="overflow-hidden rounded-lg shadow-lg cursor-pointer transform hover:scale-105 transition-transform" data-aos="zoom-in" data-aos-delay="200">
+                <img src="images/interior.jfif" alt="Restaurant Interior" style="width: 100%; height: 200px; object-fit: cover;">
+            </div>
+            <div class="overflow-hidden rounded-lg shadow-lg cursor-pointer transform hover:scale-105 transition-transform" data-aos="zoom-in" data-aos-delay="300">
+                <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=400&h=300&fit=crop" alt="Special Events" style="width: 100%; height: 200px; object-fit: cover;">
+            </div>
+        </div>
+        <div class="text-center mt-12">
+            <button class="btn-primary" onclick="location.href='gallery.html'" style="font-size: 1.1rem; padding: 18px 40px;">
+                <i class="fas fa-images mr-2"></i>View Full Gallery
+            </button>
+        </div>
+    </section>
+
+    <!-- Contact Info -->
+    <section class="section">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto text-center">
+            <div class="card" data-aos="fade-up">
+                <i class="fas fa-map-marker-alt text-4xl mb-4" style="color: var(--primary);"></i>
+                <h3 class="text-xl font-bold mb-2">Location</h3>
+                <p>Tathe, Amit Astonia Royale, Ambegaon Budruk, Pune, Maharashtra 411046</p>
+            </div>
+            <div class="card" data-aos="fade-up" data-aos-delay="100">
+                <i class="fas fa-phone text-4xl mb-4" style="color: var(--primary);"></i>
+                <h3 class="text-xl font-bold mb-2">Phone</h3>
+                <p><a href="tel:+919359726259" style="color: var(--secondary);">+91 93597 26259</a></p>
+                <p style="font-size: 0.9rem; margin-top: 10px;">Daily 10:00 AM - 11:30 PM</p>
+            </div>
+            <div class="card" data-aos="fade-up" data-aos-delay="200">
+                <i class="fas fa-clock text-4xl mb-4" style="color: var(--primary);"></i>
+                <h3 class="text-xl font-bold mb-2">Hours</h3>
+                <p>Open Daily</p>
+                <p style="font-size: 0.9rem;">Closes at 11:30 PM</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="section bg-white">
+        <h2 class="section-title">Find Us On Map</h2>
+        <div style="border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(139, 0, 0, 0.1);">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3782.9852699329863!2d73.8328576!3d18.4451072!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c6d5c8c8c8cd%3A0x8c8c8c8c8c8c8c8c!2sHotel%20Vedant%20Pure%20Veg!5e0!3m2!1sen!2sin!4v1234567890" width="100%" height="400" style="border:none;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section" style="background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; text-align: center;">
+        <h2 class="text-4xl font-bold mb-6">Ready to Experience Authentic Pure Veg Cuisine?</h2>
+        <p class="text-xl mb-10">Book your table or order online now!</p>
+        <div>
+            <button class="btn-primary" onclick="location.href='reservation.html'" style="margin: 10px;">
+                <i class="fas fa-calendar-check mr-2"></i>Reserve Table
+            </button>
+            <button class="btn-primary" onclick="location.href='menu.html'" style="margin: 10px;">
+                <i class="fas fa-shopping-cart mr-2"></i>Order Online
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="max-w-6xl mx-auto">
+            <h3 class="text-2xl font-bold mb-4">Hotel Vedant Pure Veg</h3>
+            <p style="margin-bottom: 20px;">Authentic Pure Veg Taste in Pune</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <h4 class="font-bold mb-4" style="color: var(--secondary);">Contact</h4>
+                    <p>Phone: <a href="tel:+919359726259">+91 93597 26259</a></p>
+                    <p>Address: Tathe, Amit Astonia Royale, Ambegaon Budruk, Pune</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4" style="color: var(--secondary);">Hours</h4>
+                    <p>Daily: 10:00 AM - 11:30 PM</p>
+                    <p>Pure Vegetarian • All You Can Eat</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4" style="color: var(--secondary);">Quick Links</h4>
+                    <p><a href="menu.html">Menu</a> • <a href="reservation.html">Reservations</a></p>
+                    <p><a href="gallery.html">Gallery</a> • <a href="contact.html">Contact</a></p>
+                </div>
+            </div>
+
+            <div style="border-top: 1px solid #444; padding-top: 20px;">
+                <p>&copy; 2024 Hotel Vedant Pure Veg. All rights reserved.</p>
+                <p style="font-size: 0.9rem; margin-top: 10px;">Designed for Premium Dining Experience</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Buttons -->
+    <a href="https://wa.me/919359726259?text=Hello%20Vedant%20Pure%20Veg%20I%20need%20more%20information" class="floating-btn floating-whatsapp" target="_blank" title="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    <a href="tel:+919359726259" class="floating-btn floating-call" title="Call Now">
+        <i class="fas fa-phone"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        // Initialize AOS (Animate On Scroll)
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+
+        // Smooth scroll behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Mobile menu toggle (if needed for responsive design)
+        console.log('Hotel Vedant Pure Veg website loaded successfully');
+    </script>
+</body>
+</html>

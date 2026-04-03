@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Hotel Vedant Pure Veg</title>
+    <meta name="description" content="Contact Hotel Vedant Pure Veg in Pune. Get in touch for reservations, inquiries, or feedback.">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Lora:wght@400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #8B0000;
+            --primary-dark: #6B0000;
+            --secondary: #D4AF37;
+            --background: #FDF7F1;
+            --text-dark: #2C2C2C;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lora', serif;
+            color: var(--text-dark);
+            background-color: var(--background);
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+        nav {
+            background: white;
+            box-shadow: 0 2px 10px rgba(139, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a {
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .section {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 50px;
+            font-weight: 700;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 20px auto;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(139, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            width: 100%;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .submit-btn:hover {
+            box-shadow: 0 6px 15px rgba(139, 0, 0, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .info-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .info-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(139, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(139, 0, 0, 0.2);
+        }
+
+        .info-card-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .info-card-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .info-card-content {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .info-card-content a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .info-card-content a:hover {
+            color: var(--primary);
+        }
+
+        /* Map Section */
+        .map-section {
+            margin-bottom: 60px;
+        }
+
+        .map-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        .map-container {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(139, 0, 0, 0.1);
+            height: 500px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideInDown 0.5s ease;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .success-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        footer a {
+            color: var(--secondary);
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .map-container {
+                height: 300px;
+            }
+
+            .info-section {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="py-4 px-6">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="text-2xl font-bold" style="color: var(--primary);">
+                <i class="fas fa-leaf mr-2"></i>Vedant Pure Veg
+            </div>
+            <ul class="flex gap-8">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="reservation.html">Reserve</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="reviews.html">Reviews</a></li>
+                <li><a href="contact.html" class="font-semibold">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Contact Section -->
+    <div class="section">
+        <h1 class="section-title">Get In Touch</h1>
+
+        <!-- Success Message -->
+        <div class="success-message" id="successMessage">
+            <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+            <h2>Message Sent Successfully!</h2>
+            <p>Thank you for contacting us. We'll get back to you soon.</p>
+        </div>
+
+        <!-- Contact Form and Info -->
+        <div class="contact-container">
+            <!-- Contact Form -->
+            <div class="contact-form">
+                <h2 style="color: var(--primary); margin-bottom: 25px; font-size: 1.5rem;">
+                    <i class="fas fa-envelope mr-2"></i>Send us a Message
+                </h2>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number (Optional)</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+91 XXXXX XXXXX">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject *</label>
+                        <input type="text" id="subject" name="subject" placeholder="e.g., Inquiry about events, feedback, etc." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" placeholder="Please share your message, inquiry, or feedback..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane mr-2"></i>Send Message
+                    </button>
+                </form>
+            </div>
+
+            <!-- Contact Information -->
+            <div>
+                <div class="info-card" style="margin-bottom: 20px;">
+                    <div class="info-card-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="info-card-title">Address</div>
+                    <div class="info-card-content">
+                        Tathe, Amit Astonia Royale,<br>
+                        Ambegaon Budruk,<br>
+                        Pune, Maharashtra 411046<br>
+                        India
+                    </div>
+                </div>
+
+                <div class="info-card" style="margin-bottom: 20px;">
+                    <div class="info-card-icon"><i class="fas fa-phone"></i></div>
+                    <div class="info-card-title">Phone</div>
+                    <div class="info-card-content">
+                        <a href="tel:+919359726259">+91 93597 26259</a><br>
+                        <span style="font-size: 0.85rem;">Available Daily</span>
+                    </div>
+                </div>
+
+                <div class="info-card" style="margin-bottom: 20px;">
+                    <div class="info-card-icon"><i class="fab fa-whatsapp"></i></div>
+                    <div class="info-card-title">WhatsApp</div>
+                    <div class="info-card-content">
+                        <a href="https://wa.me/919359726259" target="_blank">Chat on WhatsApp</a><br>
+                        <span style="font-size: 0.85rem;">Quick Response</span>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-card-icon"><i class="fas fa-clock"></i></div>
+                    <div class="info-card-title">Opening Hours</div>
+                    <div class="info-card-content">
+                        <strong>Daily:</strong><br>
+                        10:00 AM - 11:30 PM<br>
+                        <span style="font-size: 0.85rem;">No Closed Days</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Additional Information Cards -->
+    <div class="section">
+        <h2 style="text-align: center; font-size: 2rem; color: var(--primary); margin-bottom: 40px;">Why Choose Vedant Pure Veg?</h2>
+        <div class="info-section">
+            <div class="info-card">
+                <div class="info-card-icon"><i class="fas fa-check-circle"></i></div>
+                <div class="info-card-title">Quality Assured</div>
+                <div class="info-card-content">
+                    Fresh ingredients sourced daily with strict quality control for every dish
+                </div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-card-icon"><i class="fas fa-leaf"></i></div>
+                <div class="info-card-title">100% Pure Veg</div>
+                <div class="info-card-content">
+                    Completely vegetarian cuisine with authentic Indian recipes
+                </div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-card-icon"><i class="fas fa-star"></i></div>
+                <div class="info-card-title">Excellent Service</div>
+                <div class="info-card-content">
+                    Trained staff dedicated to providing exceptional dining experience
+                </div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-card-icon"><i class="fas fa-utensils"></i></div>
+                <div class="info-card-title">Diverse Menu</div>
+                <div class="info-card-content">
+                    Wide variety of dishes from starters to desserts and regional specialties
+                </div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-card-icon"><i class="fas fa-cake-candles"></i></div>
+                <div class="info-card-title">Event Hosting</div>
+                <div class="info-card-content">
+                    Perfect venue for birthdays, celebrations, and special occasions
+                </div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-card-icon"><i class="fas fa-money-bill-wave"></i></div>
+                <div class="info-card-title">Affordable Pricing</div>
+                <div class="info-card-content">
+                    Premium quality food at reasonable prices for all budgets
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Map Section -->
+    <div class="section map-section">
+        <h2 class="map-title">Find Us on Map</h2>
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3782.9852699329863!2d73.8328576!3d18.4451072!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c6d5c8c8c8cd%3A0x8c8c8c8c8c8c8c8c!2sHotel%20Vedant%20Pure%20Veg!5e0!3m2!1sen!2sin!4v1234567890" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="max-w-6xl mx-auto">
+            <h3 class="text-2xl font-bold mb-4">Hotel Vedant Pure Veg</h3>
+            <p style="margin-bottom: 20px;">Premium Pure Vegetarian Restaurant</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <h4 class="font-bold mb-4" style="color: var(--secondary);">Contact</h4>
+                    <p>Phone: <a href="tel:+919359726259">+91 93597 26259</a></p>
+                    <p>Address: Tathe, Amit Astonia Royale, Ambegaon Budruk, Pune</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4" style="color: var(--secondary);">Hours</h4>
+                    <p>Daily: 10:00 AM - 11:30 PM</p>
+                    <p>Pure Vegetarian • All You Can Eat</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4" style="color: var(--secondary);">Quick Links</h4>
+                    <p><a href="index.html">Home</a> • <a href="menu.html">Menu</a></p>
+                    <p><a href="reservation.html">Reservations</a> • <a href="gallery.html">Gallery</a></p>
+                </div>
+            </div>
+            <div style="border-top: 1px solid #444; padding-top: 20px;">
+                <p>&copy; 2024 Hotel Vedant Pure Veg. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Handle contact form submission
+        document.getElementById('contactForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const submitBtn = this.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+
+            // Prepare contact data
+            const contactData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value || 'Not provided',
+                subject: document.getElementById('subject').value,
+                message: document.getElementById('message').value
+            };
+
+            // Format message for email
+            const formattedMessage = `
+NEW CONTACT MESSAGE
+
+FROM:
+Name: ${contactData.name}
+Email: ${contactData.email}
+Phone: ${contactData.phone}
+
+SUBJECT:
+${contactData.subject}
+
+MESSAGE:
+${contactData.message}
+
+---
+This message was sent via the contact form on the website.
+            `;
+
+            try {
+                const response = await fetch('https://formspree.io/f/xreyykba', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        message: formattedMessage,
+                        _subject: `Contact Form: ${contactData.subject}`,
+                        _replyto: contactData.email
+                    })
+                });
+
+                if (response.ok) {
+                    // Reset form
+                    this.reset();
+
+                    // Show success message
+                    document.getElementById('successMessage').classList.add('show');
+                    window.scrollTo(0, 0);
+
+                    // Hide success message after 5 seconds
+                    setTimeout(() => {
+                        document.getElementById('successMessage').classList.remove('show');
+                    }, 5000);
+
+                    // Reset button
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Send Message';
+                } else {
+                    throw new Error('Form submission failed');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('There was an error sending your message. Please try again or call us at +91 93597 26259');
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Send Message';
+            }
+        });
+    </script>
+</body>
+</html>

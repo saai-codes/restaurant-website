@@ -1,0 +1,51 @@
+{
+  "name": "vedant-pure-veg-restaurant",
+  "version": "1.0.0",
+  "description": "Professional restaurant website for Hotel Vedant Pure Veg - A premium pure vegetarian restaurant in Pune with online ordering, reservations, and gallery",
+  "main": "index.html",
+  "scripts": {
+    "start": "http-server",
+    "server": "python -m http.server 8000",
+    "deploy": "vercel",
+    "build": "echo 'This is a static website - no build required'"
+  },
+  "keywords": [
+    "restaurant",
+    "vegetarian",
+    "pune",
+    "food",
+    "html5",
+    "tailwindcss",
+    "responsive",
+    "e-commerce"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/vedant-restaurant-website"
+  },
+  "homepage": "https://vedantpureveg.com",
+  "bugs": {
+    "url": "https://github.com/yourusername/vedant-restaurant-website/issues"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.0"
+  },
+  "staticFiles": [
+    {
+      "path": "index.html",
+      "headers": {
+        "Cache-Control": "public, max-age=3600"
+      }
+    }
+  ],
+  "vercelIgnore": [
+    "README.md",
+    ".git",
+    ".gitignore"
+  ]
+}
